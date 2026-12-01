@@ -1,11 +1,8 @@
 PRAGMA foreign_keys = ON;
 
-DROP TABLE IF EXISTS comments;
-DROP TABLE IF EXISTS posts;
-DROP TABLE IF EXISTS campaigns;
-DROP TABLE IF EXISTS products;
 
-CREATE TABLE products (
+
+CREATE TABLE IF NOT EXISTS products (
     product_id        TEXT PRIMARY KEY,
     product_name      TEXT NOT NULL,
     category          TEXT,
@@ -14,7 +11,7 @@ CREATE TABLE products (
     launch_date       TEXT
 );
 
-CREATE TABLE campaigns (
+CREATE TABLE IF NOT EXISTS campaigns (
     campaign_id   TEXT PRIMARY KEY,
     product_id    TEXT NOT NULL REFERENCES products(product_id),
     campaign_name TEXT,
@@ -24,7 +21,7 @@ CREATE TABLE campaigns (
     target_age    TEXT
 );
 
-CREATE TABLE posts (
+CREATE TABLE IF NOT EXISTS posts (
     post_id      TEXT PRIMARY KEY,
     campaign_id  TEXT NOT NULL REFERENCES campaigns(campaign_id),
     platform     TEXT,
@@ -33,7 +30,7 @@ CREATE TABLE posts (
     likes        INTEGER
 );
 
-CREATE TABLE comments (
+CREATE TABLE IF NOT EXISTS comments (
     comment_id    TEXT PRIMARY KEY,
     post_id       TEXT,
     author_handle TEXT,
