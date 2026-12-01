@@ -1,0 +1,4 @@
+insights.db
+--pycache__/
+.env
+.venv/
