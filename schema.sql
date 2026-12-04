@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS products (
     category          TEXT,
     form              TEXT,
     active_ingredient TEXT,
-    launch_date       TEXT
+    launch_date       TEXT , 
+    ingredient_name TEXT
 );
 
 CREATE TABLE IF NOT EXISTS campaigns (
