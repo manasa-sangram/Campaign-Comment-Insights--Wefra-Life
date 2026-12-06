@@ -40,3 +40,10 @@ CREATE TABLE IF NOT EXISTS comments (
     edited_at     TEXT,
     likes         INTEGER
 );
+
+CREATE TABLE IF NOT EXISTS fda_side_effects (
+    product_id   TEXT REFERENCES products(product_id),
+    reaction     TEXT,
+    report_count INTEGER,
+    PRIMARY KEY (product_id, reaction)
+);

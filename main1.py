@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 import html
 import pandas as pd
+import requests
 
 DB_FILE = "insights.db"
 
@@ -109,11 +110,26 @@ def clean_comments(folder):
     comments[comments["comment_text"].str.contains("Ã|&amp;|&lt;", regex=True, na=False)]["comment_text"].head()
     comments["comment_text"] = comments["comment_text"].map(clean_text)
 
-
-
-    
-
     return comments
+
+def fetch_fda(conn):
+    products = conn.execute("SELECT product_id, ingredient_name FROM products").fetchall()
+    for product_id, ingredient in products:
+        params = {
+            "search": ingredient,   
+            "count": "patient.reaction.reactionmeddrapt.exact",
+            "limit": 10,
+        }
+        response = requests.get("https://api.fda.gov/drug/event.json", params=params, timeout=30)
+        results = response.json()["results"]
+        for result in results:
+            conn.execute(
+                "INSERT OR REPLACE INTO fda_side_effects (product_id, reaction, report_count) VALUES (?, ?, ?)",
+                (product_id, result["term"], result["count"]),
+            )
+       
+    conn.commit()
+    print("  openFDA side effects saved")
 
     
 
@@ -140,8 +156,13 @@ def main():
     if comments is not None:
         save(conn , "comments" , comments)
 
+    fetch_fda(conn)
+
     conn.commit()     
     conn.close()
+
+
+
 
 
 if __name__ == "__main__":
