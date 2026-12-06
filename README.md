@@ -149,11 +149,13 @@ I created the tables in SQLite first, then explored every CSV in a notebook (exp
   2. Understood the different API endpoints that are present
   3. Created a new table in schema.sql called as fda_side_effects which fetched the product , reaction and report count
 
-## Analyse with an LLM 
+## Analysing with an LLM 
 1. Created a gemini API key
 2. Used the model - gemini 3.5 flash-lite
-3. Collected a list of SYMPTOM_WORDS in both English and German and created a function called as apply_safety_net() which turned the side effect flag if it contained any symptom words
-4. Made sure the comments were being processed in a batch size of 200
-5. Added a function create_analysis_table() in order to analyze the data/delivery_2 ( new and changed comments) and skip the duplicates
-6. Added a function called as analyze_comments() to analyze the batch of comments
-7. Created a function to export all the results to a output/classified_comments.csv so that it becomes easier to read the comment analysis
+3. Prompt: in its own file, prompts/classify_comments.md. It describes the three (fictional) products, the six topics, and the side-effect rule, with English and German examples.
+4. Collected a list of SYMPTOM_WORDS in both English and German and created a function called as apply_safety_net() which turned the side effect flag if it contained any symptom words
+5. Made sure the comments were being processed in a batch size of 200
+6. Added a function create_analysis_table() in order to analyze the data/delivery_2 ( new and changed comments) and skip the duplicates
+7. Added a function called as analyze_comments() to analyze the batch of comments
+8. Created a function to export all the results to a output/classified_comments.csv so that it becomes easier to read the comment analysis
+9. Errors: a 503 "high demand" error is retried with increasing waits (30, 60, 90 seconds). If the daily limit is reached, the run stops, and the next run continues where it left off. Results are saved after every batch.
