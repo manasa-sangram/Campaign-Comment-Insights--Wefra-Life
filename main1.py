@@ -111,9 +111,7 @@ def clean_comments(folder):
 
 
 
-    # YOUR CODE from the notebook:
-    #  - the 5 to_datetime attempts on created_at + fillna + strftime("%Y-%m-%d %H:%M:%S")
-    #  - comments["comment_text"] = comments["comment_text"].map(clean_text)
+    
 
     return comments
 
