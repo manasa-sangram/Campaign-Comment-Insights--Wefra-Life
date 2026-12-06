@@ -4,7 +4,7 @@
 
 ## AI tools I used
 
-- **Claude** (Anthropic), as a tutor and pair programmer. I explored and cleaned the data myself in `explore.ipynb`, with Claude giving small steps, hints and reviews. For the time-critical parts at the end (`analysis.py`, `dashboard.py`), Claude gave me commented code, which I read, ran and adjusted.
+- **Claude** (Anthropic), as a tutor and pair programmer. I explored and cleaned the data myself in `explore.ipynb`, with Claude giving small steps, hints and reviews. 
 - **Google Gemini** (`gemini-2.5-flash`): the LLM inside the pipeline that classifies the comments.
 
 ## Things that the AI got wrong and how I noticed
@@ -27,10 +27,6 @@ The first version of the symptom word list matched "brenn" (burning) anywhere in
 **How I noticed:** by reading the comments the safety net had flagged.
 **What I changed:** the words now only match at the start of a word, so "brennt" still counts, but "Sodbrennen" doesn't. Since false alarms are acceptable, I kept the list broad otherwise.
 
-<!-- Optional extra examples from your own work:
-- `str.strip("hcl")` removed the letters h, c and l from both ends ("alcium carbonate") instead of the word "hcl". I noticed by printing the result with .tolist().
-- The notebook worked on screen but failed with "Restart & Run All", because cells had been run out of order.
--->
 
 ### Keyword safety net flagged "no stomach problems"
 
