@@ -16,7 +16,8 @@ A small, re-runnable pipeline that turns messy social-media comment exports for 
 11. AI usage
 
 ## Setup
-```git clone <your-repo-url>
+```
+git clone <your-repo-url>
 cd <your-repo-folder>
 pip install -r requirements.txt
 ```
