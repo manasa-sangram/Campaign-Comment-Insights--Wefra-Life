@@ -37,6 +37,8 @@ erDiagram
     products ||--o{ campaigns : "has"
     campaigns ||--o{ posts : "has"
     posts |o--o{ comments : "has (may be missing)"
+    products ||--o{ fda_side_effects : "openFDA reactions"
+    comments ||--|| comment_analysis : "LLM result"
 
     products {
         TEXT product_id PK
@@ -72,6 +74,20 @@ erDiagram
         TEXT created_at
         TEXT edited_at
         INTEGER likes
+    }
+fda_side_effects {
+        TEXT product_id PK
+        TEXT reaction PK
+        INTEGER report_count
+    }
+    comment_analysis {
+        TEXT comment_id PK
+        TEXT topic
+        TEXT sentiment
+        INTEGER side_effect_flag
+        TEXT reason
+        TEXT analysed_text
+        TEXT model
     }
 ```
 
