@@ -31,8 +31,8 @@ export GEMINI_API_KEY="your-key"    # macOS / Linux
 ## How to run
 Process one delivery folder:
 ```
-python main.py data/delivery_1
-python main.py data/delivery_2
+python main1.py data/delivery_1
+python main1.py data/delivery_2
 ```
 Each run cleans the delivery, saves it to insights.db, fetches openFDA data, analyses new or changed comments with the LLM, and writes output/classified_comments.csv. It works for any future delivery folder with the same file format. Files that are missing from a delivery (delivery 2 has no products.csv) are skipped.
 
