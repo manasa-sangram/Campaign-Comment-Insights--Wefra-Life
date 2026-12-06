@@ -194,3 +194,7 @@ Running python main.py data/delivery_2 uses the same pipeline:
 5. Add automated tests for the cleaning functions.
 6. Run the pipeline automatically when a new delivery folder appears (bonus B).
 7. Let reviewers mark a flagged comment as "reviewed" in the report.
+
+  AI usage
+See AI_LOG.md.
+
