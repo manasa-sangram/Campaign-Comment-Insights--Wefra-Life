@@ -3,17 +3,43 @@
 A small, re-runnable pipeline that turns messy social-media comment exports for Halvoria Pharma (Calmeryn Night, Gastrelle, Dermolyx) into a clean SQLite database, uses an LLM to analyse every comment, flags possible side effects for human review, and shows the results on a simple web page.
 
 ## Table of contents
-1.Setup
-2.How to run
-3.Project structure
-4.Database design
-5.Data cleaning decisions
-6.openFDA enrichment
-7.LLM analysis
-8.Report
-9.New deliveries
-10.What I would do next
-11.AI usage
+1. Setup
+2. How to run
+3. Project structure
+4. Database design
+5. Data cleaning decisions
+6. openFDA enrichment
+7. LLM analysis
+8. Report
+9. New deliveries
+10. What I would do next
+11. AI usage
+
+## Setup
+```git clone <your-repo-url>
+cd <your-repo-folder>
+pip install -r requirements.txt
+```
+
+The LLM is Google Gemini (free tier). Create a free key at aistudio.google.com and set it in the terminal. Never put the key in code or commit it.
+
+```
+$env:GEMINI_API_KEY="your-key"      # PowerShell (Windows)
+export GEMINI_API_KEY="your-key"    # macOS / Linux
+```
+
+## How to run
+Process one delivery folder:
+```
+python main.py data/delivery_1
+python main.py data/delivery_2
+```
+Each run cleans the delivery, saves it to insights.db, fetches openFDA data, analyses new or changed comments with the LLM, and writes output/classified_comments.csv. It works for any future delivery folder with the same file format. Files that are missing from a delivery (delivery 2 has no products.csv) are skipped.
+
+Start the report page:
+```
+streamlit run dashboard.py
+```
 
 
 ## Project structure
