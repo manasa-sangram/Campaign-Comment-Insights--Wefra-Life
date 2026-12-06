@@ -1,4 +1,4 @@
-## Campaign Comment Insights
+##  Case Study :Campaign Comment Insights
 
 A small, re-runnable pipeline that turns messy social-media comment exports for Halvoria Pharma (Calmeryn Night, Gastrelle, Dermolyx) into a clean SQLite database, uses an LLM to analyse every comment, flags possible side effects for human review, and shows the results on a simple web page.
 
