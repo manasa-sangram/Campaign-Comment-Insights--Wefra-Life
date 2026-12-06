@@ -1,6 +1,6 @@
 # AI Log
 
-<!-- Edit this so it is in your own words and only says what really happened. -->
+
 
 ## AI tools I used
 
@@ -12,7 +12,7 @@
 ### 1. The LLM invented an ingredient for a fictional product
 
 In my first test call, I asked Gemini whether a dry mouth from Calmeryn is a side effect. It said yes, and added that Calmeryn is "commonly known as doxepin or similar". Calmeryn is fictional, and its ingredient in `products.csv` is diphenhydramine.
-**How I noticed:** I compared the answer with my own product data.
+**How I noticed:** I compared the answer with my own product data. I created a testllm.py file to understand the API and found this
 **What I changed:** the prompt now describes each product, so the model doesn't have to guess. I also don't let the LLM provide facts. The ingredient data comes from the database and openFDA.
 
 ### 2. A suggested schema would have deleted my data
