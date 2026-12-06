@@ -159,3 +159,37 @@ I created the tables in SQLite first, then explored every CSV in a notebook (exp
 7. Added a function called as analyze_comments() to analyze the batch of comments
 8. Created a function to export all the results to a output/classified_comments.csv so that it becomes easier to read the comment analysis
 9. Errors: a 503 "high demand" error is retried with increasing waits (30, 60, 90 seconds). If the daily limit is reached, the run stops, and the next run continues where it left off. Results are saved after every batch.
+
+
+### How I make sure no side effect is missed
+The brief says a false alarm is fine, but a missed side effect is not. So there are several layers:
+
+1.The prompt tells the model to flag anything that might be a side effect, even if it's vague, a question, about someone else, or in a mostly positive comment. When in doubt, flag it.
+2.Keyword safety net: after the LLM answers, the code checks every comment for symptom words in German and English (for example schwindel, kopfschmerz, brennt, rash, dizzy). A match switches the flag on. The net can only add flags, never remove them. It matches the start of a word, so "Sodbrennen" (heartburn, the condition Gastrelle treats) does not count as "brennt".
+3.Safe defaults: if the LLM skips a comment or returns broken JSON, the comment is flagged for human review.
+Topic rule: every flagged comment gets topic side_effect, as the brief requires.
+
+
+## Report
+streamlit run dashboard.py shows:
+
+1.Sentiment per campaign as a bar chart and table (spam left out),
+2.Side-effect comments per product next to the top openFDA reactions for its ingredient,
+3.Needs human review: every flagged comment with its text, the reason, and its post, campaign and product, with a product filter. Comments whose post is missing are included and shown as "unknown".
+
+
+## New deliveries
+Running python main.py data/delivery_2 uses the same pipeline:
+
+1.No duplicates: every table has a primary key, and rows are saved with INSERT OR REPLACE. A record that already exists is updated, not added again. Delivery 2 had 70 comments we already had. After both runs there are 3,464 unique comments.
+2.Only new or changed comments go to the LLM: comment_analysis stores the exact text the LLM saw (analysed_text). A comment is sent again only if it has no analysis yet or its text is different now (an edited comment). For delivery 2, that was 464 of 3,464 comments. Example: CM002433 was edited to add "Dermolyx hat auf der Haut höllisch gebrannt", a new side effect, so it was re-analysed.
+
+
+## What I would do next
+1.Ask the client for the posts that are missing from the export.
+2.Compare the LLM's labels with labelled_sample.csv to measure how often it agrees (bonus A).
+3.Put the cleaning rules (platform map, date formats) in a config file, so new spellings can be added without changing code.
+4.Log every run (date, delivery, rows added and updated, LLM calls) in a table.
+5.Add automated tests for the cleaning functions.
+6.Run the pipeline automatically when a new delivery folder appears (bonus B).
+7.Let reviewers mark a flagged comment as "reviewed" in the report.
