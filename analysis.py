@@ -46,7 +46,7 @@ ANSWER_SCHEMA = {
 SYMPTOM_WORDS = [
     # English
     "side effect", "headache", "dizzy", "dizziness", "nause", "vomit", "rash", "hives",
-    "burn", "sting", "redness", "swell", "swollen", "diarrh", "constipat", "stomach",
+    "burn", "sting", "redness", "swell", "swollen", "diarrh", "constipat", "stomach pain", "stomach ache" , "upset stomach",
     "cramp", "groggy", "drowsy", "hangover", "nightmare", "weird dream", "palpitation",
     "heart racing", "allerg", "reaction", "blister", "dry mouth", "mouth is", "blurr",
     "confus", "faint", "tingl", "numb", "worse", "thinner", "breath",
