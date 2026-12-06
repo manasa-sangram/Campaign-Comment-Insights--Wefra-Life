@@ -4,6 +4,7 @@ from pathlib import Path
 import html
 import pandas as pd
 import requests
+from analysis import analyse_comments, export_csv
 
 DB_FILE = "insights.db"
 
@@ -157,6 +158,8 @@ def main():
         save(conn , "comments" , comments)
 
     fetch_fda(conn)
+    analyse_comments(conn)
+    export_csv(conn)
 
     conn.commit()     
     conn.close()
