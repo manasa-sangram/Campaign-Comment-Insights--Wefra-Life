@@ -120,6 +120,24 @@ I created the tables in SQLite first, then explored every CSV in a notebook (exp
 | 42 comments with no text (empty, only spaces, or `NULL`) | Kept the row, set the text to empty (`NULL`), and the LLM skips them | The comment exists, but there is nothing to analyse |
 | Spam (for example `"check my profile for cheap meds without prescription"`, 45 times) | Kept it. The LLM labels it `spam`. | `spam` is one of the topics in the brief. Deleting it would also hide it from the client. |
 
+
+
+
 #### Comments that point to posts that don't exist
 
 25 comments in delivery 1 point to posts that are not in the export (IDs like `PO9xxx`, probably deleted or missing posts). I kept them, because several of them describe possible side effects (for example `CM000276`) and the brief says no side effect may be missed. Deleting them would hide exactly the comments a safety reviewer needs to see. That is why `comments.post_id` has no foreign key. These comments are still analysed by the LLM and appear in the review list with campaign and product shown as `"unknown"`. With more time, I would ask the client for the missing posts.
+
+
+## Connection to the OpenFDA API
+  1. Understood the search and the count queries in the API
+  2. Understood the different API endpoints that are present
+  3. Created a new table in schema.sql called as fda_side_effects which fetched the product , reaction and report count
+
+## Analyse with an LLM 
+1. Created a gemini API key
+2. Used the model - gemini 3.5 flash-lite
+3. Collected a list of SYMPTOM_WORDS in both English and German and created a function called as apply_safety_net() which turned the side effect flag if it contained any symptom words
+4. Made sure the comments were being processed in a batch size of 200
+5. Added a function create_analysis_table() in order to analyze the data/delivery_2 ( new and changed comments) and skip the duplicates
+6. Added a function called as analyze_comments() to analyze the batch of comments
+7. Created a function to export all the results to a output/classified_comments.csv so that it becomes easier to read the comment analysis
