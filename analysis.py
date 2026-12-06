@@ -3,6 +3,7 @@ import os
 import re
 import time
 from pathlib import Path
+import sqlite3
 
 import pandas as pd
 from google import genai
